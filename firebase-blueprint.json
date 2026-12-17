@@ -1,0 +1,419 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated listener profile and audio preferences for Sonora.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the listener hub."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile avatar URL."
+        },
+        "preferredGenre": {
+          "type": "string",
+          "description": "User's favorite default music style."
+        },
+        "eqPreset": {
+          "type": "string",
+          "enum": ["FLAT", "BASS_BOOST", "VOCAL", "ELECTRONIC", "ACOUSTIC", "NIGHT", "CUSTOM"],
+          "description": "Active 5-band equalizer preset name."
+        },
+        "eqBands": {
+          "type": "array",
+          "description": "Synced 5-band equalizer levels in millibels."
+        },
+        "bassBoostStrength": {
+          "type": "integer",
+          "description": "Synced bass boost intensity from 0 to 1000."
+        },
+        "playbackSpeed": {
+          "type": "number",
+          "description": "Synced playback speed multiplier from 0.5 to 2.0."
+        },
+        "totalListeningSeconds": {
+          "type": "integer",
+          "description": "Accumulated listening duration in seconds."
+        },
+        "tracksPlayedCount": {
+          "type": "integer",
+          "description": "Total tracks and episodes played."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "preferredGenre",
+        "eqPreset",
+        "eqBands",
+        "bassBoostStrength",
+        "playbackSpeed",
+        "totalListeningSeconds",
+        "tracksPlayedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LikedTrack": {
+      "title": "LikedTrack",
+      "description": "A favorite music track or podcast episode saved by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "trackId": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "album": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "sourceType": {
+          "type": "string",
+          "enum": ["AUDIUS", "ITUNES", "PODCAST", "LOCAL"]
+        },
+        "genre": { "type": "string" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "trackId",
+        "title",
+        "artist",
+        "album",
+        "artworkUrl",
+        "audioUrl",
+        "durationMs",
+        "sourceType",
+        "genre",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPlaylist": {
+      "title": "UserPlaylist",
+      "description": "Custom user-authored music or podcast playlist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "trackCount": { "type": "integer" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "description",
+        "coverUrl",
+        "trackCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlaylistTrack": {
+      "title": "PlaylistTrack",
+      "description": "Track entry inside a user playlist subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "playlistId": { "type": "string" },
+        "trackId": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "album": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "sourceType": {
+          "type": "string",
+          "enum": ["AUDIUS", "ITUNES", "PODCAST", "LOCAL"]
+        },
+        "genre": { "type": "string" },
+        "position": { "type": "integer" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "playlistId",
+        "trackId",
+        "title",
+        "artist",
+        "album",
+        "artworkUrl",
+        "audioUrl",
+        "durationMs",
+        "sourceType",
+        "genre",
+        "position",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ListeningEntry": {
+      "title": "ListeningEntry",
+      "description": "Recently played track or podcast episode.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "trackId": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "sourceType": {
+          "type": "string",
+          "enum": ["AUDIUS", "ITUNES", "PODCAST", "LOCAL"]
+        },
+        "genre": { "type": "string" },
+        "playedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "trackId",
+        "title",
+        "artist",
+        "artworkUrl",
+        "audioUrl",
+        "durationMs",
+        "sourceType",
+        "genre",
+        "playedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublishedTrack": {
+      "title": "PublishedTrack",
+      "description": "Publicly published music track uploaded by a community creator.",
+      "type": "object",
+      "properties": {
+        "publisherId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the creator."
+        },
+        "publisherName": {
+          "type": "string",
+          "description": "Creator display name."
+        },
+        "title": { "type": "string" },
+        "artistName": { "type": "string" },
+        "album": { "type": "string" },
+        "genre": { "type": "string" },
+        "description": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "playsCount": { "type": "integer" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "publisherId",
+        "publisherName",
+        "title",
+        "artistName",
+        "album",
+        "genre",
+        "description",
+        "audioUrl",
+        "coverUrl",
+        "durationMs",
+        "visibility",
+        "playsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicPlaylist": {
+      "title": "PublicPlaylist",
+      "description": "Online community-shared playlist authored by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "genre": { "type": "string" },
+        "trackCount": { "type": "integer" },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "likesCount": { "type": "integer" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "ownerName",
+        "name",
+        "description",
+        "coverUrl",
+        "genre",
+        "trackCount",
+        "visibility",
+        "likesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicPlaylistTrack": {
+      "title": "PublicPlaylistTrack",
+      "description": "Track inside an online community playlist.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "playlistId": { "type": "string" },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "trackId": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "album": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "sourceType": {
+          "type": "string",
+          "enum": ["AUDIUS", "ITUNES", "PODCAST", "LOCAL", "COMMUNITY"]
+        },
+        "genre": { "type": "string" },
+        "position": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "playlistId",
+        "visibility",
+        "trackId",
+        "title",
+        "artist",
+        "album",
+        "artworkUrl",
+        "audioUrl",
+        "durationMs",
+        "sourceType",
+        "genre",
+        "position",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only listener profile, EQ preset preference, and listening stats."
+    },
+    "/users/{userId}/liked_tracks/{trackDocId}": {
+      "schema": { "$ref": "#/entities/LikedTrack" },
+      "description": "User's favorite saved tracks and podcast episodes."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/UserPlaylist" },
+      "description": "Custom playlists created by the user."
+    },
+    "/users/{userId}/playlists/{playlistId}/tracks/{trackDocId}": {
+      "schema": { "$ref": "#/entities/PlaylistTrack" },
+      "description": "Ordered tracks belonging to a specific user playlist."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/ListeningEntry" },
+      "description": "Recent playback history entries for quick resume."
+    },
+    "/public_tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/PublishedTrack" },
+      "description": "Publicly readable community-published music tracks authored by signed-in creators."
+    },
+    "/public_playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/PublicPlaylist" },
+      "description": "Publicly readable online playlists shared by signed-in Spotycraft listeners."
+    },
+    "/public_playlists/{playlistId}/tracks/{trackDocId}": {
+      "schema": { "$ref": "#/entities/PublicPlaylistTrack" },
+      "description": "Tracks inside a public online playlist."
+    }
+  }
+}

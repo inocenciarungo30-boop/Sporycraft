@@ -1,0 +1,6 @@
+{
+  "name": "Spotycraft",
+  "description": "Spotycraft — plataforma de streaming de música e podcasts em alta fidelidade com carrossel 3D, interface em vidro translúcido, equalizador de 5 bandas, temporizador e playlists.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

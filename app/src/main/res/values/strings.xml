@@ -1,0 +1,99 @@
+<resources>
+    <string name="app_name">Spotycraft</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Início</string>
+    <string name="nav_explore">Pesquisar</string>
+    <string name="nav_library">Biblioteca</string>
+
+    <!-- Home -->
+    <string name="home_greeting_morning">Bom dia</string>
+    <string name="home_greeting_afternoon">Boa tarde</string>
+    <string name="home_greeting_evening">Boa noite</string>
+    <string name="home_featured_badge">DESTAQUE SPOTYCRAFT</string>
+    <string name="home_play_now">Ouvir Agora</string>
+    <string name="home_mix_queue">Iniciar Mix</string>
+    <string name="home_recent_plays">Acesso Rápido</string>
+    <string name="home_daily_mixes">Feito para Você</string>
+    <string name="home_trending_full">Em Alta Para Você</string>
+    <string name="home_global_charts">Paradas Globais</string>
+    <string name="home_popular_podcasts">Podcasts &amp; Programas</string>
+    <string name="home_retry">Tentar novamente</string>
+
+    <!-- Explore -->
+    <string name="explore_title">Pesquisar</string>
+    <string name="explore_search_hint">Músicas, artistas ou podcasts...</string>
+    <string name="explore_recent_searches">Buscas recentes</string>
+    <string name="explore_categories">Explorar por Estilo</string>
+    <string name="explore_tab_music">Músicas</string>
+    <string name="explore_tab_podcasts">Podcasts</string>
+    <string name="explore_no_results">Nenhum resultado encontrado para esta busca.</string>
+    <string name="podcast_episodes">Episódios</string>
+    <string name="podcast_loading_episodes">Carregando episódios do feed RSS...</string>
+    <string name="podcast_follow">Seguir</string>
+    <string name="podcast_following">Seguindo</string>
+
+    <!-- Library -->
+    <string name="library_title">Sua Biblioteca</string>
+    <string name="library_liked_songs">Músicas Curtidas</string>
+    <string name="library_playlists">Suas Playlists</string>
+    <string name="library_new_playlist">Nova Playlist</string>
+    <string name="library_open_local">Abrir Áudio Local</string>
+    <string name="library_stats_title">Seu Perfil Sonoro</string>
+    <string name="library_empty_playlists">Crie sua primeira playlist para organizar suas faixas e episódios.</string>
+    <string name="library_empty_likes">Toque no coração em qualquer música para salvá-la aqui.</string>
+    <string name="playlist_name_hint">Nome da playlist</string>
+    <string name="playlist_desc_hint">Descrição opcional</string>
+    <string name="action_create">Criar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_rename">Renomear</string>
+
+    <!-- Player & Audio FX -->
+    <string name="player_now_playing">Tocando Agora</string>
+    <string name="player_equalizer">Equalizador</string>
+    <string name="player_bass_boost">Reforço de Graves (Bass Boost)</string>
+    <string name="player_crossfade">Crossfade entre faixas</string>
+    <string name="player_speed">Velocidade</string>
+    <string name="player_sleep_timer">Temporizador</string>
+    <string name="player_queue">Fila</string>
+    <string name="player_lyrics">Letras</string>
+    <string name="player_radio">Rádio da faixa</string>
+    <string name="player_share">Compartilhar</string>
+    <string name="player_go_artist">Ir para o artista</string>
+    <string name="player_add_to_playlist">Adicionar à Playlist</string>
+    <string name="player_play_next">Tocar a seguir</string>
+    <string name="player_add_to_queue">Adicionar à fila</string>
+    <string name="player_sleep_off">Desativado</string>
+    <string name="player_sleep_end_of_track">Fim da faixa</string>
+    <string name="cd_play_pause">Reproduzir ou pausar</string>
+    <string name="cd_next_track">Próxima faixa</string>
+    <string name="cd_prev_track">Faixa anterior</string>
+    <string name="cd_like_track">Curtir faixa</string>
+    <string name="cd_shuffle">Modo aleatório</string>
+    <string name="cd_repeat">Modo repetir</string>
+    <string name="cd_minimize">Minimizar player</string>
+    <string name="cd_back">Voltar</string>
+    <string name="cd_equalizer">Abrir equalizador</string>
+
+    <!-- Profile & Preferences -->
+    <string name="profile_title">Perfil &amp; Preferências</string>
+    <string name="profile_sync_badge">Preferências salvas no dispositivo</string>
+    <string name="profile_display_name">Nome de exibição</string>
+    <string name="profile_fav_genre">Estilo musical padrão</string>
+    <string name="profile_synced_audio">Configuração de áudio ativa</string>
+    <string name="profile_save_success">Preferências salvas!</string>
+
+    <!-- Advanced Search & Filters -->
+    <string name="explore_sort_label">Ordenar:</string>
+    <string name="explore_filter_category">Categoria</string>
+    <string name="explore_filter_format">Formato</string>
+    <string name="explore_clear_filters">Limpar filtros</string>
+
+    <!-- Community Public Publishing -->
+    <string name="home_community_releases">Lançamentos da Comunidade</string>
+    <string name="action_publish_music">Publicar Música</string>
+    <string name="publish_studio_title">Estúdio de Publicação</string>
+    <string name="publish_studio_subtitle">Publique sua faixa para qualquer ouvinte no Spotycraft</string>
+</resources>
